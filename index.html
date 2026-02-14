@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Segal Law Hawaii — Expert legal representation in Criminal Defense, TROs, Personal Injury, and Estate Planning. Based in Maui, serving all of Hawai'i.">
+<title>Segal Law Hawai'i — Experience, Trust, and Professionalism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================
+   DESIGN SYSTEM & CUSTOM PROPERTIES
+   ============================================ */
+:root {
+  --midnight: #2A302A;
+  --midnight-deep: #1C211A;
+  --navy: #354035;
+  --navy-light: #4D5645;
+  --gold: #C6A84C;
+  --gold-light: #DBC06E;
+  --gold-dark: #A68B3C;
+  --gold-muted: rgba(198, 168, 76, 0.15);
+  --teal: #7BC4D4;
+  --teal-light: #94D5E0;
+  --teal-dark: #5BAFBF;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE3;
+  --warm-white: #FFFDF9;
+  --charcoal: #2A2E2A;
+  --text-primary: #1A1E1A;
+  --text-secondary: #5A5E5A;
+  --text-light: #E8E4DD;
+  --text-muted: #8A8E8A;
+  --border-light: #E0DCD4;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', 'Helvetica Neue', sans-serif;
+  --section-py: clamp(80px, 10vw, 140px);
+  --container: 1200px;
+  --container-wide: 1400px;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-smooth: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --shadow-sm: 0 2px 8px rgba(28,33,26,0.06);
+  --shadow-md: 0 4px 24px rgba(28,33,26,0.08);
+  --shadow-lg: 0 8px 40px rgba(28,33,26,0.12);
+  --shadow-xl: 0 20px 60px rgba(28,33,26,0.18);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.7; color: var(--text-primary); background: var(--warm-white); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; transition: color 0.3s var(--ease); }
+button { border: none; cursor: pointer; font-family: inherit; }
+ul, ol { list-style: none; }
+::selection { background: var(--gold); color: var(--midnight-deep); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--midnight-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+h4 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-label-light { color: var(--gold-light); }
+.section-label-light::before { background: var(--gold-light); }
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+.container-wide { max-width: var(--container-wide); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+/* ============================================
+   GOLD TOP BAR
+   ============================================ */
+.top-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 3px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.4s var(--ease);
+}
+.nav.scrolled {
+  background: rgba(28, 33, 26, 0.97);
+  backdrop-filter: blur(20px);
+  padding: 12px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 14px; }
+.nav-logo svg { width: 56px; height: 44px; transition: transform 0.3s var(--ease); }
+.nav-logo:hover svg { transform: scale(1.05); }
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-logo-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+}
+.nav-logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.85);
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.3s var(--ease);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+.nav-link:hover { color: #fff; }
+.nav-link:hover::after { width: 100%; }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--midnight-deep);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 10px 24px;
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-light), #fff);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-cta:hover::after { opacity: 0.3; }
+.nav-cta span { position: relative; z-index: 1; }
+
+/* Mobile Menu */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  padding: 8px;
+  z-index: 1002;
+}
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: all 0.3s var(--ease);
+  transform-origin: center;
+}
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--midnight-deep);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.mobile-menu.active { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-light);
+  transition: color 0.3s;
+  transform: translateY(20px);
+  opacity: 0;
+}
+.mobile-menu.active a {
+  transform: translateY(0);
+  opacity: 1;
+}
+.mobile-menu a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu a:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu a:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu a:nth-child(6) { transition-delay: 0.35s; }
+.mobile-menu a:nth-child(7) { transition-delay: 0.4s; }
+.mobile-menu a:hover { color: var(--gold); }
+
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--midnight-deep);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, var(--midnight-deep) 0%, var(--midnight) 40%, var(--navy) 100%);
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q15 20 30 30 Q45 40 60 30' stroke='%23C6A84C' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+.hero-mountains {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  opacity: 0.06;
+}
+.hero-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(123,196,212,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 120px 20px 80px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s var(--ease) 0.3s forwards;
+}
+.hero-badge::before, .hero-badge::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.hero-badge::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.hero h1 {
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s var(--ease) 0.5s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(232, 228, 221, 0.7);
+  max-width: 640px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s var(--ease) 0.7s forwards;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s var(--ease) 0.9s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--midnight-deep);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  padding: 16px 36px;
+  border-radius: 2px;
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(198,168,76,0.3); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  border: 1px solid rgba(232,228,221,0.25);
+  padding: 15px 36px;
+  border-radius: 2px;
+  transition: all 0.4s var(--ease);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+.hero-islands {
+  margin-top: 60px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(232,228,221,0.3);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 1.2s forwards;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(232,228,221,0.3);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 1.4s forwards;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   WAVE DIVIDERS
+   ============================================ */
+.wave-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wave-dark-to-light { background: var(--midnight-deep); }
+.wave-dark-to-light svg { color: var(--cream); }
+.wave-light-to-dark { background: var(--cream); }
+.wave-light-to-dark svg { color: var(--midnight); }
+.wave-cream-to-dark { background: var(--cream); }
+.wave-cream-to-dark svg { color: var(--midnight-deep); }
+.wave-dark-to-cream { background: var(--midnight); }
+.wave-dark-to-cream svg { color: var(--cream); }
+.wave-white-to-dark { background: var(--warm-white); }
+.wave-white-to-dark svg { color: var(--midnight); }
+.wave-dark-to-white { background: var(--midnight-deep); }
+.wave-dark-to-white svg { color: var(--warm-white); }
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+.about {
+  background: var(--cream);
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+.about-text h2 {
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+.about-text h2 span { color: var(--teal); }
+.about-text p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+.about-gold-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 32px 0;
+}
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.highlight-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border-light);
+  padding: 32px 28px;
+  border-radius: 4px;
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.highlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--gold);
+  transition: height 0.4s var(--ease);
+}
+.highlight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.highlight-card:hover::before { height: 100%; }
+.highlight-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gold-muted);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  color: var(--gold-dark);
+  font-size: 1rem;
+}
+.highlight-card h4 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.highlight-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-highlights { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .about-highlights { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   ATTORNEY SECTION
+   ============================================ */
+.attorney {
+  background: var(--midnight);
+  padding: var(--section-py) 0;
+  position: relative;
+  overflow: hidden;
+}
+.attorney-bg-accent {
+  position: absolute;
+  right: -200px;
+  top: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(198,168,76,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+.attorney-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+.attorney-photo-wrapper {
+  position: relative;
+}
+.attorney-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.attorney-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  filter: contrast(1.05);
+  transition: transform 0.8s cubic-bezier(0.25, 0, 0.25, 1), filter 0.8s ease;
+}
+.attorney-photo:hover img {
+  transform: scale(1.03);
+  filter: contrast(1.08);
+}
+.attorney-photo-border {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  bottom: -16px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  opacity: 0.3;
+  z-index: -1;
+}
+.attorney-content h2 {
+  color: #fff;
+  margin-bottom: 4px;
+}
+.attorney-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.attorney-bio {
+  color: var(--text-light);
+  opacity: 0.8;
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 32px;
+}
+.attorney-credentials {
+  margin-bottom: 36px;
+}
+.attorney-credentials h3 {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(198,168,76,0.2);
+}
+.credential-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.credential-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--text-light);
+  opacity: 0.75;
+  line-height: 1.5;
+}
+.credential-item i {
+  color: var(--gold);
+  font-size: 0.5rem;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.attorney-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.bar-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  border: 1px solid rgba(198,168,76,0.25);
+  color: var(--gold);
+  border-radius: 2px;
+}
+
+@media (max-width: 960px) {
+  .attorney-grid { grid-template-columns: 1fr; max-width: 700px; }
+  .attorney-photo-wrapper { max-width: 340px; }
+}
+
+/* ============================================
+   TEAM SECTION
+   ============================================ */
+.team {
+  background: var(--midnight);
+  padding: 0 0 var(--section-py);
+  position: relative;
+}
+.team-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198,168,76,0.2), transparent);
+  margin-bottom: var(--section-py);
+}
+.team-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.team-header .section-label { justify-content: center; }
+.team-header h2 { color: #fff; }
+.team-cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.team-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 40px 36px;
+  text-align: center;
+  width: 280px;
+  transition: all 0.4s var(--ease);
+}
+.team-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(198,168,76,0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.team-card-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border: 3px solid rgba(198,168,76,0.25);
+  transition: border-color 0.4s ease, transform 0.4s ease;
+}
+.team-card:hover .team-card-avatar {
+  border-color: var(--gold);
+  transform: scale(1.04);
+}
+.team-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  filter: contrast(1.05);
+}
+.team-card h4 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+.team-card p {
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   PRACTICE AREAS
+   ============================================ */
+.practice {
+  background: var(--cream);
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.practice-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.practice-header h2 {
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.practice-header p {
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.02rem;
+}
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.practice-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 40px 30px 36px;
+  transition: all 0.5s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.practice-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+.practice-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); }
+.practice-card:hover::before { transform: scaleX(1); }
+.practice-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--midnight);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: var(--gold);
+  font-size: 1.2rem;
+  transition: all 0.4s var(--ease);
+}
+.practice-card:hover .practice-icon {
+  background: var(--gold);
+  color: var(--midnight-deep);
+}
+.practice-card h3 {
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.practice-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) { .practice-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .practice-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+
+/* ============================================
+   CASE RESULTS
+   ============================================ */
+.results {
+  background: var(--warm-white);
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.results-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.results-header h2 { color: var(--text-primary); margin-bottom: 16px; }
+.results-header p { color: var(--text-secondary); max-width: 620px; margin: 0 auto; font-size: 0.95rem; }
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.result-card {
+  background: var(--cream);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 32px 24px;
+  transition: all 0.4s var(--ease);
+  position: relative;
+}
+.result-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 4px 4px 0 0;
+}
+.result-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.result-outcome {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.result-detail {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.result-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  background: var(--gold-muted);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.results-disclaimer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 1024px) { .results-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .results-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto 48px; } }
+
+/* ============================================
+   TESTIMONIAL
+   ============================================ */
+.testimonial {
+  background: var(--midnight-deep);
+  padding: var(--section-py) 0;
+  position: relative;
+  overflow: hidden;
+}
+.testimonial-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q20 25 40 40 Q60 55 80 40' stroke='%23C6A84C' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+.testimonial-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-quote-mark {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  color: var(--gold);
+  opacity: 0.2;
+  line-height: 0.5;
+  margin-bottom: 20px;
+}
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.testimonial-author-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.testimonial-author-name {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact {
+  background: var(--cream);
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+.contact-info h2 {
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+.contact-info > p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.contact-detail-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gold-muted);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-detail-text h4 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.contact-detail-text p, .contact-detail-text a {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.contact-detail-text a:hover { color: var(--gold-dark); }
+.contact-detail-text .small {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+.contact-social {
+  display: flex;
+  gap: 12px;
+}
+.contact-social a {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: all 0.3s var(--ease);
+}
+.contact-social a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--midnight-deep);
+  transform: translateY(-2px);
+}
+
+/* Contact Form */
+.contact-form-wrapper {
+  background: var(--warm-white);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: clamp(32px, 4vw, 48px);
+  box-shadow: var(--shadow-md);
+}
+.contact-form-wrapper h3 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.contact-form-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--cream);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  outline: none;
+  transition: all 0.3s var(--ease);
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--gold-muted);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-confidential {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.form-confidential i { color: var(--teal); font-size: 0.7rem; }
+.btn-submit {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--midnight-deep);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  padding: 16px 36px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(198,168,76,0.3); }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--midnight-deep);
+  padding: 60px 0 0;
+  position: relative;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.footer-brand .nav-logo { margin-bottom: 20px; }
+.footer-brand p {
+  color: rgba(232,228,221,0.5);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 300px;
+}
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.footer-col a {
+  display: block;
+  color: rgba(232,228,221,0.5);
+  font-size: 0.9rem;
+  padding: 5px 0;
+  transition: all 0.3s var(--ease);
+}
+.footer-col a:hover { color: #fff; padding-left: 6px; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p {
+  color: rgba(232,228,221,0.3);
+  font-size: 0.78rem;
+}
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-bottom-links a {
+  color: rgba(232,228,221,0.3);
+  font-size: 0.78rem;
+  transition: color 0.3s;
+}
+.footer-bottom-links a:hover { color: var(--gold); }
+.footer-disclaimer {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.footer-disclaimer p {
+  color: rgba(232,228,221,0.2);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  max-width: 800px;
+}
+
+@media (max-width: 768px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   BACK TO TOP
+   ============================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  background: var(--midnight);
+  border: 1px solid rgba(198,168,76,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  cursor: pointer;
+  z-index: 99;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s var(--ease);
+  pointer-events: none;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-to-top:hover { background: var(--gold); color: var(--midnight-deep); transform: translateY(-4px); }
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+.reveal-delay-7 { transition-delay: 0.7s; }
+.reveal-delay-8 { transition-delay: 0.8s; }
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.3); transform-origin: top; }
+}
+
+/* ============================================
+   MONSTERA ACCENT (subtle decorative)
+   ============================================ */
+.monstera-accent {
+  position: absolute;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   TEAM SECTION ENHANCED
+   ============================================ */
+.team-card {
+  width: 360px;
+  text-align: center;
+}
+.team-card-bio {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: rgba(232,228,221,0.6);
+  line-height: 1.7;
+  text-align: left;
+}
+.team-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.team-tag {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  background: rgba(198,168,76,0.08);
+  border: 1px solid rgba(198,168,76,0.15);
+  border-radius: 2px;
+  color: var(--gold-light);
+}
+.team-card-email {
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+.team-card-email a {
+  color: var(--gold-light);
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.team-card-email a:hover { opacity: 1; }
+.team-card-email i { margin-right: 6px; font-size: 0.75rem; }
+
+@media (max-width: 480px) {
+  .team-card { width: 100%; max-width: 360px; }
+}
+
+/* ============================================
+   PRACTICE AREA SUB-TOPICS
+   ============================================ */
+.practice-subtopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+.practice-subtopic {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  background: var(--gold-muted);
+  color: var(--gold-dark);
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+}
+.practice-card:hover .practice-subtopic {
+  background: rgba(198,168,76,0.25);
+}
+
+/* ============================================
+   CASE RESULTS FILTER
+   ============================================ */
+.results-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+.filter-btn.active {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: var(--gold);
+}
+.result-card[data-category] {
+  transition: all 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+.result-card.filter-hidden {
+  display: none;
+}
+
+/* ============================================
+   FAQ SECTION
+   ============================================ */
+.faq {
+  background: var(--cream);
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.faq-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.faq-header h2 { color: var(--text-primary); margin-bottom: 16px; }
+.faq-header p { color: var(--text-secondary); max-width: 620px; margin: 0 auto; font-size: 0.95rem; }
+.faq-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.faq-tab {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 12px 28px;
+  background: var(--warm-white);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.faq-tab:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+.faq-tab.active {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: var(--gold);
+}
+.faq-panel {
+  display: none;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-panel.active { display: block; }
+.faq-item {
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: var(--warm-white);
+  overflow: hidden;
+  transition: box-shadow 0.3s var(--ease);
+}
+.faq-item:hover { box-shadow: var(--shadow-sm); }
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 20px 24px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.faq-question:hover { color: var(--teal-dark); }
+.faq-question i {
+  color: var(--gold);
+  font-size: 0.7rem;
+  transition: transform 0.3s var(--ease);
+  flex-shrink: 0;
+}
+.faq-item.open .faq-question i { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+}
+.faq-answer-inner {
+  padding: 0 24px 20px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.faq-item.open .faq-answer {
+  max-height: 600px;
+}
+.faq-cta {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+.faq-cta a {
+  color: var(--gold-dark);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gold-muted);
+  transition: all 0.3s;
+}
+.faq-cta a:hover { color: var(--teal); border-color: var(--teal); }
+
+.mobile-menu a:nth-child(8) { transition-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- Gold Top Bar -->
+<div class="top-bar"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 36 L25 8 L40 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+        <path d="M20 36 L35 4 L50 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+        <path d="M30 36 L45 8 L60 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+        <path d="M4 41 C12 36 20 36 28 41 C36 46 44 46 52 41 C57 38 62 37 66 40" stroke="#7BC4D4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M4 47 C12 42 20 42 28 47 C36 52 44 52 52 47 C57 44 62 43 66 46" stroke="#7BC4D4" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">SEGAL LAW</span>
+        <span class="nav-logo-sub">A Hawai'i Law Corporation</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#attorney" class="nav-link">Attorney</a>
+      <a href="#practice" class="nav-link">Practice Areas</a>
+      <a href="#results" class="nav-link">Case Results</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="tel:8088652100" class="nav-cta"><span>Call (808) 865-2100</span></a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" class="mobile-link">Home</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#attorney" class="mobile-link">Attorney</a>
+  <a href="#practice" class="mobile-link">Practice Areas</a>
+  <a href="#results" class="mobile-link">Case Results</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="tel:8088652100" style="color: var(--gold);">Call (808) 865-2100</a>
+</div>
+
+<!-- ============================================
+     HERO SECTION
+     ============================================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <svg class="hero-mountains" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M0,300 L0,220 C60,200 120,180 200,160 C280,140 320,100 400,120 C480,140 520,80 600,90 C680,100 720,50 800,70 C880,90 920,40 1000,60 C1080,80 1120,30 1200,55 C1280,80 1360,120 1440,100 L1440,300 Z" fill="rgba(123,196,212,0.04)"/>
+    <path d="M0,300 L0,250 C100,230 180,210 280,200 C380,190 420,170 520,175 C620,180 680,140 780,155 C880,170 940,130 1040,150 C1140,170 1240,190 1340,180 L1440,170 L1440,300 Z" fill="rgba(123,196,212,0.02)"/>
+  </svg>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Maui, Hawai'i</div>
+    <h1>Experience, <em>Trust</em>,<br>and Professionalism</h1>
+    <p class="hero-sub">Segal Law provides dedicated legal representation across the State of Hawai'i. When your future is on the line, you deserve an attorney who will fight for you with skill, integrity, and unwavering commitment.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <i class="fas fa-calendar-check"></i>
+        Schedule a Consultation
+      </a>
+      <a href="tel:8088652100" class="btn-outline">
+        <i class="fas fa-phone"></i>
+        (808) 865-2100
+      </a>
+    </div>
+    <p class="hero-islands">Maui &middot; Moloka'i &middot; Lana'i &middot; O'ahu &middot; Kaua'i &middot; Big Island</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- Wave: Hero to About -->
+<div class="wave-divider wave-dark-to-light">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path d="M0,0 L0,60 Q180,100 360,60 Q540,20 720,50 Q900,80 1080,40 Q1260,0 1440,30 L1440,0 Z" fill="var(--midnight-deep)"/>
+    <path d="M0,100 L0,70 Q180,100 360,80 Q540,60 720,75 Q900,90 1080,65 Q1260,40 1440,55 L1440,100 Z" fill="currentColor"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     ABOUT SECTION
+     ============================================ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About The Firm</div>
+        <h2>Exceptional Client Service <span>&</span> Expertise When You Need It</h2>
+        <p>Legal problems can be incredibly stressful. During this challenging time, a dedicated and reliable attorney can make a significant difference in the outcome of your matter. At Segal Law, we combine deep knowledge of Hawai'i state law and relevant federal law with a genuine commitment to each client's well-being.</p>
+        <p>With exceptional legal skills, practical solutions, and professional integrity, we work hard to help you get the best possible results.</p>
+        <div class="about-gold-line"></div>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card reveal reveal-delay-1">
+          <div class="highlight-icon"><i class="fas fa-gavel"></i></div>
+          <h4>Former Prosecutor</h4>
+          <p>Insider knowledge of prosecution strategies provides a decisive edge in criminal defense.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-2">
+          <div class="highlight-icon"><i class="fas fa-shield-halved"></i></div>
+          <h4>Proven Track Record</h4>
+          <p>Charges dismissed, prison time avoided, and favorable outcomes across dozens of cases.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-3">
+          <div class="highlight-icon"><i class="fas fa-map-location-dot"></i></div>
+          <h4>Statewide Reach</h4>
+          <p>Serving clients across all Hawaiian islands, from Maui to the Big Island and beyond.</p>
+        </div>
+        <div class="highlight-card reveal reveal-delay-4">
+          <div class="highlight-icon"><i class="fas fa-handshake"></i></div>
+          <h4>Personal Attention</h4>
+          <p>Every client receives focused, individualized representation from start to finish.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: About to Attorney -->
+<div class="wave-divider wave-light-to-dark">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height: 60px;">
+    <path d="M0,80 L0,30 Q360,80 720,40 Q1080,0 1440,50 L1440,80 Z" fill="currentColor"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     ATTORNEY SECTION
+     ============================================ -->
+<section class="attorney" id="attorney">
+  <div class="attorney-bg-accent"></div>
+  <div class="container">
+    <div class="attorney-grid">
+      <div class="attorney-photo-wrapper reveal">
+        <div class="attorney-photo">
+          <img src="brandon.jpg" alt="Brandon Segal, Esq. — Managing Attorney at Segal Law Hawaii" loading="lazy">
+        </div>
+        <div class="attorney-photo-border"></div>
+      </div>
+      <div class="attorney-content">
+        <div class="section-label section-label-light reveal">Managing Attorney</div>
+        <h2 class="reveal reveal-delay-1">Brandon Segal, Esq.</h2>
+        <div class="attorney-title reveal reveal-delay-2">Managing Attorney &middot; Former Prosecutor &middot; Civil Litigator</div>
+        <p class="attorney-bio reveal reveal-delay-3">Brandon Segal draws from his years of experience as a former prosecutor, civil litigator, and judicial law clerk to provide his clients with unparalleled representation. He has earned an excellent reputation and fostered positive relationships with attorneys, judges, and the legal community, and is dedicated to maintaining credibility, trust, and professional respect with his clients.</p>
+
+        <div class="attorney-credentials reveal reveal-delay-4">
+          <h3>Legal Experience</h3>
+          <div class="credential-list">
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Deputy Prosecuting Attorney, County of Maui &mdash; Handled all classes of felony and misdemeanor offenses including jury trials, supervised DPAs, and collaborated on policy and legislation</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Associate Attorney, Alston Hunt Floyd & Ing (now Dentons) &mdash; Commercial and real property litigation in Hawai'i and Federal courts, appellate briefing before the Ninth Circuit</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Law Clerk, Hawai'i Intermediate Court of Appeals &mdash; Legal research and drafting of appellate opinions in criminal and civil law</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Law Intern, U.S. District Court, District of Hawai'i</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Law Extern, Supreme Court of Hawai'i</span></div>
+          </div>
+        </div>
+
+        <div class="attorney-credentials reveal reveal-delay-5">
+          <h3>Education & Activities</h3>
+          <div class="credential-list">
+            <div class="credential-item"><i class="fas fa-circle"></i><span>University of Hawai'i, William S. Richardson School of Law &mdash; Juris Doctor, <em>magna cum laude</em>, U.H. Law Review</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Maui County Bar Association &mdash; President, Vice-President, and Treasurer</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>HSBA Young Lawyers Division &mdash; Maui Director</span></div>
+            <div class="credential-item"><i class="fas fa-circle"></i><span>Active in pro bono work, Court Navigator programs, and access to justice initiatives</span></div>
+          </div>
+        </div>
+
+        <div class="attorney-bar reveal reveal-delay-6">
+          <span class="bar-badge">State of Hawai'i</span>
+          <span class="bar-badge">U.S. District Court</span>
+          <span class="bar-badge">U.S. Court of Appeals, 9th Circuit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TEAM SECTION
+     ============================================ -->
+<section class="team" id="team">
+  <div class="team-divider"></div>
+  <div class="container">
+    <div class="team-header">
+      <div class="section-label section-label-light reveal" style="justify-content:center;">Our Team</div>
+      <h2 class="reveal reveal-delay-1">Dedicated Professionals</h2>
+    </div>
+    <div class="team-cards">
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-card-avatar"><img src="elsa.jpg" alt="Elsa Agdinaoay — Administrative Director"></div>
+        <h4>Elsa Agdinaoay</h4>
+        <p>Administrative Director</p>
+        <div class="team-card-bio">Over 15 years of administrative experience in office management, Human Resources, and finance. Ensures clients receive services efficiently, timely, and with the professionalism they deserve.</div>
+        <div class="team-card-tags">
+          <span class="team-tag">Maui Native</span>
+          <span class="team-tag">15+ Years Experience</span>
+        </div>
+        <div class="team-card-email"><a href="mailto:elsa@segallawhawaii.com"><i class="fas fa-envelope"></i>elsa@segallawhawaii.com</a></div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-card-avatar"><img src="melia.jpg" alt="Melia Bonofiglio — Legal Support Professional"></div>
+        <h4>Melia Bonofiglio</h4>
+        <p>Legal Support Professional</p>
+        <div class="team-card-bio">Born and raised on Maui. Holds a B.A. and M.S. in Law and Justice from Central Washington University. Leverages local knowledge and understanding of legal processes to support clients through complex challenges.</div>
+        <div class="team-card-tags">
+          <span class="team-tag">Maui Native</span>
+          <span class="team-tag">B.A. &amp; M.S. Law &amp; Justice</span>
+        </div>
+        <div class="team-card-email"><a href="mailto:melia@segallawhawaii.com"><i class="fas fa-envelope"></i>melia@segallawhawaii.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: Team to Practice -->
+<div class="wave-divider wave-dark-to-cream" style="background: var(--midnight-deep);">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height: 60px;">
+    <path d="M0,80 Q360,0 720,50 Q1080,100 1440,20 L1440,80 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     PRACTICE AREAS
+     ============================================ -->
+<section class="practice" id="practice">
+  <div class="container">
+    <div class="practice-header">
+      <div class="section-label reveal" style="justify-content:center;">Areas of Practice</div>
+      <h2 class="reveal reveal-delay-1">How We Can Help</h2>
+      <p class="reveal reveal-delay-2">Providing trusted legal advice across Hawai'i in the following practice areas.</p>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card reveal reveal-delay-1">
+        <div class="practice-icon"><i class="fas fa-gavel"></i></div>
+        <h3>Criminal Defense</h3>
+        <p>Vigorous defense for felonies, misdemeanors, and traffic-related crimes. Former prosecutor insight applied to protect your rights and freedom.</p>
+        <div class="practice-subtopics">
+          <span class="practice-subtopic">DUI / OVUII</span>
+          <span class="practice-subtopic">Drug Offenses</span>
+          <span class="practice-subtopic">Assault</span>
+          <span class="practice-subtopic">Theft</span>
+          <span class="practice-subtopic">Domestic Violence</span>
+          <span class="practice-subtopic">Sex Crimes</span>
+          <span class="practice-subtopic">False Allegations</span>
+        </div>
+      </div>
+      <div class="practice-card reveal reveal-delay-2">
+        <div class="practice-icon"><i class="fas fa-car-burst"></i></div>
+        <h3>Personal Injury</h3>
+        <p>Dedicated advocacy for accident victims and premises liability cases. We fight to secure the compensation you deserve.</p>
+        <div class="practice-subtopics">
+          <span class="practice-subtopic">Car Accidents</span>
+          <span class="practice-subtopic">Bike Accidents</span>
+          <span class="practice-subtopic">Pedestrian</span>
+          <span class="practice-subtopic">Premises Liability</span>
+          <span class="practice-subtopic">Truck Accidents</span>
+        </div>
+      </div>
+      <div class="practice-card reveal reveal-delay-3">
+        <div class="practice-icon"><i class="fas fa-scale-balanced"></i></div>
+        <h3>TRO / Injunctions</h3>
+        <p>Strategic representation for filing or defending Temporary Restraining Orders and Injunctions Against Harassment in Family Court and District Court.</p>
+        <div class="practice-subtopics">
+          <span class="practice-subtopic">Filing TROs</span>
+          <span class="practice-subtopic">Defending TROs</span>
+          <span class="practice-subtopic">Orders for Protection</span>
+          <span class="practice-subtopic">Family Court</span>
+        </div>
+      </div>
+      <div class="practice-card reveal reveal-delay-4">
+        <div class="practice-icon"><i class="fas fa-file-signature"></i></div>
+        <h3>Estate Planning</h3>
+        <p>Thoughtful preparation of wills, trusts, and estate administration to protect your legacy and provide peace of mind for your family.</p>
+        <div class="practice-subtopics">
+          <span class="practice-subtopic">Wills</span>
+          <span class="practice-subtopic">Revocable Trusts</span>
+          <span class="practice-subtopic">Powers of Attorney</span>
+          <span class="practice-subtopic">Advance Directives</span>
+          <span class="practice-subtopic">Probate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CASE RESULTS
+     ============================================ -->
+<section class="results" id="results">
+  <div class="container">
+    <div class="results-header">
+      <div class="section-label reveal" style="justify-content:center;">Proven Results</div>
+      <h2 class="reveal reveal-delay-1">Selected Case Outcomes</h2>
+      <p class="reveal reveal-delay-2">A track record of achieving favorable results for our clients through skilled advocacy and strategic preparation.</p>
+    </div>
+    <div class="results-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Results</button>
+      <button class="filter-btn" data-filter="criminal">Criminal Defense</button>
+      <button class="filter-btn" data-filter="civil">Civil / TRO</button>
+      <button class="filter-btn" data-filter="family">Family Law</button>
+    </div>
+    <div class="results-grid">
+      <div class="result-card reveal reveal-delay-1" data-category="criminal">
+        <div class="result-outcome">Not Guilty Verdict</div>
+        <div class="result-detail">Client acquitted at bench trial after Brandon Segal exposed flaws in the State's witness testimony and evidence.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-2" data-category="criminal">
+        <div class="result-outcome">Felony Drug Charges Reduced</div>
+        <div class="result-detail">Charges reduced to misdemeanor with no jail time after successful motion to suppress evidence on Fourth Amendment grounds.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-3" data-category="criminal">
+        <div class="result-outcome">Negligent Homicide &mdash; No Jail</div>
+        <div class="result-detail">Strategic legal arguments convinced the court to impose a less severe sentence, protecting the client's future and liberty.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-4" data-category="criminal">
+        <div class="result-outcome">Felony Assault &amp; Robbery &mdash; Prison Avoided</div>
+        <div class="result-detail">Client granted probation with rehabilitative measures instead of incarceration after advocacy for rehabilitation over prison.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-5" data-category="criminal">
+        <div class="result-outcome">Felony Burglary &mdash; Prison Avoided</div>
+        <div class="result-detail">Despite the State seeking 5 years, secured probation to allow the client a chance to address underlying issues and rebuild.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-6" data-category="criminal">
+        <div class="result-outcome">Multiple Felonies Dismissed</div>
+        <div class="result-detail">Felony terroristic threatening and property crime charges dropped. The client never stepped foot in a courtroom.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-7" data-category="criminal">
+        <div class="result-outcome">DUI &mdash; Jail Avoided</div>
+        <div class="result-detail">In a highly intoxicated DUI charge that typically carries mandatory jail, negotiated a resolution that kept the client out of jail.</div>
+        <span class="result-tag">DUI Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-8" data-category="criminal">
+        <div class="result-outcome">DUI Reduced to Traffic Ticket</div>
+        <div class="result-detail">DUI charge reduced to a simple traffic infraction after identifying a factual defense regarding field sobriety test administration.</div>
+        <span class="result-tag">DUI Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-1" data-category="criminal">
+        <div class="result-outcome">Sex Assault Charges Dismissed</div>
+        <div class="result-detail">Serious sex assault charges dismissed after thorough investigation and strategic defense preparation exposed weaknesses in the case.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-2" data-category="criminal">
+        <div class="result-outcome">Felony Abuse Charges Dismissed</div>
+        <div class="result-detail">Brandon Segal identified and leveraged critical factual issues with the State's case, leading to complete dismissal of felony abuse charges.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-3" data-category="criminal">
+        <div class="result-outcome">Electronic Enticement &mdash; 10yr Mandatory Reduced</div>
+        <div class="result-detail">Mandatory ten-year sentence charge reduced to lesser felony with time served and probation through skilled negotiation.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-4" data-category="criminal">
+        <div class="result-outcome">Robbery Charge Dismissed</div>
+        <div class="result-detail">Class B felony robbery charge dismissed after detailed cross-examination exposed inconsistencies in witness testimony.</div>
+        <span class="result-tag">Criminal Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-5" data-category="civil">
+        <div class="result-outcome">TRO Dismissed &amp; Fees Awarded</div>
+        <div class="result-detail">TRO against client dismissed after evidence presented to court. Client was awarded full attorney's fees and costs.</div>
+        <span class="result-tag">TRO Defense</span>
+      </div>
+      <div class="result-card reveal reveal-delay-6" data-category="civil">
+        <div class="result-outcome">Injunction Granted with Full Relief</div>
+        <div class="result-detail">Successfully obtained Injunction Against Harassment with full relief including restitution of attorney's fees after evidentiary hearing.</div>
+        <span class="result-tag">TRO / Injunction</span>
+      </div>
+      <div class="result-card reveal reveal-delay-7" data-category="civil">
+        <div class="result-outcome">$25K+ Civil Lawsuit Dismissed</div>
+        <div class="result-detail">Collections lawsuit for over $25,000 dismissed with prejudice, permanently preventing the case from being refiled.</div>
+        <span class="result-tag">Civil Litigation</span>
+      </div>
+      <div class="result-card reveal reveal-delay-8" data-category="family">
+        <div class="result-outcome">Father Awarded Equal Custody</div>
+        <div class="result-detail">Joint physical and legal custody secured. Full visitation rights restored, keeping the father meaningfully involved in his children's lives.</div>
+        <span class="result-tag">Family Law</span>
+      </div>
+    </div>
+    <p class="results-disclaimer reveal">Past results do not guarantee future outcomes. Every case is different. We promise zealous, diligent, ethical, and professional representation in every matter.</p>
+  </div>
+</section>
+
+<!-- Divider: Results to FAQ -->
+<div style="width:100%;height:1px;background:linear-gradient(90deg,transparent 5%,var(--border-light) 50%,transparent 95%);"></div>
+
+<!-- ============================================
+     FAQ SECTION
+     ============================================ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <div class="section-label reveal" style="justify-content:center;">Common Questions</div>
+      <h2 class="reveal reveal-delay-1">Frequently Asked Questions</h2>
+      <p class="reveal reveal-delay-2">Answers to common questions about DUI defense, auto accidents, and estate planning in Hawai'i.</p>
+    </div>
+
+    <div class="faq-tabs reveal reveal-delay-3">
+      <button class="faq-tab active" data-tab="dui"><i class="fas fa-car" style="margin-right:8px;"></i>DUI / Impaired Driving</button>
+      <button class="faq-tab" data-tab="auto"><i class="fas fa-car-burst" style="margin-right:8px;"></i>Auto Accidents</button>
+      <button class="faq-tab" data-tab="estate"><i class="fas fa-file-signature" style="margin-right:8px;"></i>Estate Planning</button>
+    </div>
+
+    <!-- DUI FAQ Panel -->
+    <div class="faq-panel active" id="faq-dui">
+      <div class="faq-item">
+        <button class="faq-question">What are my rights during a DUI traffic stop in Hawai'i?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Drivers and passengers may remain silent beyond providing license, registration, and insurance when requested. You have the right to decline standardized field sobriety tests and preliminary breath tests. If arrested or detained, you may request to remain silent, request legal counsel immediately, and request phone contact. Exercise these rights politely but firmly.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I refuse a breathalyzer test in Maui?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, but refusal carries significant consequences including extended license suspension and potential DUI charges based on other criteria such as field sobriety results, witness testimony, and officer observations. Refusal may also prompt law enforcement to request a warrant for a blood sample, which can be more reliable evidence and harder to defend against in court.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What are standardized field sobriety tests (FSTs)?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">There are three NHTSA-approved standardized tests: the Horizontal Gaze Nystagmus Test (HGN), the One-Leg Stand Test (OLS), and the Walk-and-Turn Test. Results may be used as evidence. Non-standardized tests like finger-to-nose, reciting the alphabet, or reverse counting are not validated by NHTSA and are typically inadmissible. You have the right to decline participation in all field sobriety tests.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">After a DUI arrest in Hawai'i, will my license be suspended?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Two types of suspension may apply: (1) Administrative suspension through the Administrative Driver's License Revocation Office, triggered by breathalyzer refusal or elevated BAC, which can suspend driving privileges before any conviction; and (2) Criminal conviction suspension or revocation, depending on case facts, BAC level, and prior offense history. An attorney can help you navigate both proceedings.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I beat a drunk driving charge in Hawai'i?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">It is possible but challenging. Success requires understanding the law, the technical nature of field sobriety tests, the science behind breath, blood, and urine tests, and identifying errors in testing procedures or administration. Constitutional rights violations may render certain evidence inadmissible. An experienced DUI defense attorney can evaluate your case and identify the best strategy.</div></div>
+      </div>
+    </div>
+
+    <!-- Auto Accident FAQ Panel -->
+    <div class="faq-panel" id="faq-auto">
+      <div class="faq-item">
+        <button class="faq-question">How do I get compensation for an auto accident in Maui?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">There are two main paths: (1) Settlement, where you negotiate with the insurance company and accept an agreed-upon amount, which is typically quicker; or (2) Filing a lawsuit and proceeding through litigation if a fair settlement cannot be reached. An attorney can advise you on which path is most appropriate for your specific situation and fight for maximum compensation.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">After a car collision in Hawai'i, who do I sue?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">It depends on the specific facts of your case. Potentially liable parties include: other drivers (especially if they were impaired or violating traffic laws), vehicle manufacturers (if a mechanical malfunction contributed to the crash), and government entities (if hazardous road conditions were a factor). An attorney can help identify all responsible parties.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Should I release medical records to another driver's insurance adjuster?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Generally, no. The opposing insurance adjuster's goal is to minimize the payout. They only need specific records pertaining to the accident, not your full medical history. Releasing too much information could be used against you. Having an attorney present when communicating with any insurance company&mdash;including your own&mdash;is highly recommended.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What should I do after an auto accident in Maui?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Take these steps: (1) Contact emergency services and seek medical attention, even if you feel fine; (2) Exchange information with other parties&mdash;name, insurance, driver's license, phone numbers; (3) Gather evidence by taking photos and video of the scene, vehicles, property damage, and any injuries; (4) Get names and contact information from eyewitnesses; (5) Consult with an attorney before speaking to insurance companies.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What should I NOT do after an auto accident?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Avoid these common mistakes: (1) Never leave the scene&mdash;hit and run is a criminal offense in Hawai'i; (2) Don't ignore calling 911; (3) Don't forget to exchange information with other parties; (4) Don't underestimate your injuries&mdash;some may not present symptoms immediately; (5) Don't admit fault at the scene; (6) Don't give a statement or documents to the other party's insurance company without first consulting an attorney.</div></div>
+      </div>
+    </div>
+
+    <!-- Estate Planning FAQ Panel -->
+    <div class="faq-panel" id="faq-estate">
+      <div class="faq-item">
+        <button class="faq-question">What is estate planning?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Estate planning is the process of arranging how your assets will be managed and distributed after your death or in the event of incapacity. It includes both legal aspects (creating documents like wills and trusts) and non-legal aspects (such as investment strategy for retirement). The complexity varies based on the assets involved, the number of beneficiaries, and your distribution wishes.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What goes into an estate plan in Hawai'i?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">A comprehensive estate plan may include: a last will and testament, living trust, irrevocable trusts (such as life insurance, gift, special needs, or charitable trusts), guardianship designations, asset protection strategies, health care directives (medical powers of attorney, living wills, DNR/DNI orders), business succession plans, and charitable planning. Your attorney will tailor the plan to your specific needs.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What is the difference between a will and a living will?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">A will (last will and testament) takes effect when its creator dies and directs the executor on how property should be transferred to beneficiaries. A living will takes effect while the creator is still alive but becomes incapacitated&mdash;it states medical treatment preferences and end-of-life care wishes. Both are important components of a thorough estate plan.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What is a trust and do I need one?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">A trust is a pool of assets set aside to be managed by a trustee for the benefit of designated beneficiaries. Assets held in trusts can bypass probate, simplifying and expediting the estate transfer process. Trusts are not just for wealthy individuals&mdash;anyone wanting to set aside resources for someone without providing a lump sum, or seeking to avoid probate, may benefit from creating a trust.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">When do I need a power of attorney in Hawai'i?<i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">A power of attorney becomes essential when an individual cannot make medical or financial decisions due to incapacity. There are five main types in Hawai'i: Durable (survives incapacity), Medical (health care decisions), General (broad financial authority), Limited/Special (specific transactions), and Springing (activates upon a triggering event like incapacity). Establishing these documents proactively protects your interests.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-cta reveal">
+      <p>Have more questions? <a href="#contact">Contact us</a> for a consultation or call <a href="tel:8088652100">(808) 865-2100</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: FAQ to Testimonial -->
+<div class="wave-divider" style="background:var(--cream);">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height: 60px;">
+    <path d="M0,80 L0,50 Q360,0 720,40 Q1080,80 1440,20 L1440,80 Z" fill="var(--midnight-deep)"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     TESTIMONIAL
+     ============================================ -->
+<section class="testimonial" id="testimonial">
+  <div class="testimonial-bg"></div>
+  <div class="container">
+    <div class="testimonial-content reveal">
+      <div class="testimonial-quote-mark">&ldquo;</div>
+      <p class="testimonial-text">I wanted to thank you again! You handled all that with so much precision and made it look so smooth and easy. I kept replaying that whole hearing in my head, I'm speechless and so grateful it's over&hellip; I know it would not have gone that smoothly if you weren't there. Thank you for being available and willing to fly over if needed. God bless you and your &lsquo;Ohana!</p>
+      <div class="testimonial-author">
+        <div class="testimonial-author-line"></div>
+        <div class="testimonial-author-name">Satisfied Client</div>
+        <div class="testimonial-author-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: Testimonial to Contact -->
+<div class="wave-divider wave-dark-to-cream" style="background:var(--midnight-deep);">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height: 60px;">
+    <path d="M0,80 Q240,20 480,50 Q720,80 960,30 Q1200,0 1440,40 L1440,80 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     CONTACT SECTION
+     ============================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label reveal">Get In Touch</div>
+        <h2 class="reveal reveal-delay-1">Schedule Your Consultation</h2>
+        <p class="reveal reveal-delay-2">There's no need to handle these difficult matters of law all alone. Get the legal advice, counsel, and representation you need. Contact Segal Law in Hawai'i for a consultation&mdash;we can help you decide which course of action will serve your best interests.</p>
+
+        <div class="contact-details">
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon"><i class="fas fa-location-dot"></i></div>
+            <div class="contact-detail-text">
+              <h4>Office</h4>
+              <p>2241 W. Vineyard St., Wailuku, HI 96793</p>
+              <span class="small">Office visit by appointment only, please</span>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-4">
+            <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <h4>Phone</h4>
+              <a href="tel:8088652100">(808) 865-2100</a>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-5">
+            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <h4>Email</h4>
+              <a href="mailto:info@segallawhawaii.com">info@segallawhawaii.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-social reveal reveal-delay-6">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper reveal reveal-delay-2">
+        <h3>Contact Us</h3>
+        <p class="contact-form-subtitle">We'll respond within one business day.</p>
+        <form id="contactForm" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">How Can We Help?</label>
+            <textarea id="message" name="message" placeholder="Please provide a brief summary of your legal issue or question..." required></textarea>
+          </div>
+          <div class="form-confidential">
+            <i class="fas fa-lock"></i>
+            All information provided is strictly confidential.
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <svg viewBox="0 0 70 55" fill="none" xmlns="http://www.w3.org/2000/svg" width="50" height="40">
+            <path d="M10 36 L25 8 L40 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+            <path d="M20 36 L35 4 L50 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+            <path d="M30 36 L45 8 L60 36" stroke="white" stroke-width="1.3" fill="none" stroke-linejoin="miter"/>
+            <path d="M4 41 C12 36 20 36 28 41 C36 46 44 46 52 41 C57 38 62 37 66 40" stroke="#7BC4D4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M4 47 C12 42 20 42 28 47 C36 52 44 52 52 47 C57 44 62 43 66 46" stroke="#7BC4D4" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name" style="font-size:1.15rem;">SEGAL LAW</span>
+            <span class="nav-logo-sub">A Hawai'i Law Corporation</span>
+          </div>
+        </a>
+        <p style="margin-top:16px;">Dedicated legal representation based in Maui, serving clients across the entire State of Hawai'i with skill, integrity, and commitment.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#attorney">Our Attorney</a>
+        <a href="#results">Case Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <a href="#practice">Criminal Defense</a>
+        <a href="#practice">Personal Injury</a>
+        <a href="#practice">TRO / Injunctions</a>
+        <a href="#practice">Estate Planning</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:8088652100">(808) 865-2100</a>
+        <a href="mailto:info@segallawhawaii.com">info@segallawhawaii.com</a>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Segal Law Hawaii. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <p>The information on this website is for general information purposes only. Nothing on this site should be taken as legal advice for any individual case or situation. This information is not intended to create, and receipt or viewing does not constitute, an attorney-client relationship.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function() {
+  'use strict';
+
+  // --- Sticky Nav ---
+  const nav = document.getElementById('nav');
+  const handleScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    // Back to top
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 600);
+  };
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // --- Mobile Menu ---
+  const toggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // --- Smooth Scroll ---
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offset = 80;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // --- Scroll Reveal (Intersection Observer) ---
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // --- Back to Top ---
+  document.getElementById('backToTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // --- Active Nav Link ---
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const updateActiveLink = () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = 'var(--gold)';
+      }
+    });
+  };
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+  // --- Parallax Hero (subtle) ---
+  const heroContent = document.querySelector('.hero-content');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight) {
+      const offset = window.scrollY * 0.3;
+      heroContent.style.transform = `translateY(${offset}px)`;
+      heroContent.style.opacity = 1 - (window.scrollY / (window.innerHeight * 0.8));
+    }
+  }, { passive: true });
+
+  // --- Case Results Category Filter ---
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const resultCards = document.querySelectorAll('.result-card[data-category]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      resultCards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          card.classList.remove('filter-hidden');
+        } else {
+          card.classList.add('filter-hidden');
+        }
+      });
+    });
+  });
+
+  // --- FAQ Tab Switching ---
+  const faqTabs = document.querySelectorAll('.faq-tab');
+  const faqPanels = document.querySelectorAll('.faq-panel');
+  faqTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      faqTabs.forEach(t => t.classList.remove('active'));
+      faqPanels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const targetId = 'faq-' + tab.getAttribute('data-tab');
+      document.getElementById(targetId).classList.add('active');
+    });
+  });
+
+  // --- FAQ Accordion ---
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const item = question.parentElement;
+      const wasOpen = item.classList.contains('open');
+      // Close all items in the same panel
+      item.closest('.faq-panel').querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
